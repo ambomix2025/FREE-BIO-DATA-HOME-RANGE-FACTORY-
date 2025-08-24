@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free BioData Generator from Home Range Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        @media print {
+            body, .a4-page {
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        input, textarea {
+            border: 1px solid #d1d5db;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .grid-container {
+            display: grid;
+            gap: 1.5rem;
+        }
+        .bio-data-heading {
+            border-bottom: 2px solid #374151;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="container no-print mb-8">
+        <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">Free BioData from Home Range Factory</h1>
+        <p class="text-center text-gray-600 mb-8">Fill in your details below. You can use this for job applications or other purposes, and download it as a PDF.</p>
+
+        <form id="bioDataForm" class="space-y-6">
+            <!-- User Information Section -->
+            <div class="bio-data-heading">Personal Information</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                    <input type="text" id="name" name="name" class="mt-1 block w-full rounded-md" placeholder="Your full name">
+                </div>
+                <div>
+                    <label for="photo" class="block text-sm font-medium text-gray-700">Upload Photo</label>
+                    <input type="file" id="photo" accept="image/*" class="mt-1 block w-full text-gray-500">
+                </div>
+                <div>
+                    <label for="dob" class="block text-sm font-medium text-gray-700">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" class="mt-1 block w-full rounded-md">
+                </div>
+                <div>
+                    <label for="gender" class="block text-sm font-medium text-gray-700">Gender</label>
+                    <select id="gender" name="gender" class="mt-1 block w-full rounded-md">
+                        <option value="">Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="nationality" class="block text-sm font-medium text-gray-700">Nationality</label>
+                    <input type="text" id="nationality" name="nationality" class="mt-1 block w-full rounded-md" value="Indian">
+                </div>
+                <div>
+                    <label for="religion" class="block text-sm font-medium text-gray-700">Religion</label>
+                    <input type="text" id="religion" name="religion" class="mt-1 block w-full rounded-md" placeholder="Religion">
+                </div>
+                <div>
+                    <label for="fatherName" class="block text-sm font-medium text-gray-700">Father's Name</label>
+                    <input type="text" id="fatherName" name="fatherName" class="mt-1 block w-full rounded-md" placeholder="Father's Name">
+                </div>
+                <div>
+                    <label for="motherName" class="block text-sm font-medium text-gray-700">Mother's Name</label>
+                    <input type="text" id="motherName" name="motherName" class="mt-1 block w-full rounded-md" placeholder="Mother's Name">
+                </div>
+                <div>
+                    <label for="mobile" class="block text-sm font-medium text-gray-700">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" class="mt-1 block w-full rounded-md" placeholder="Mobile Number">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" id="email" name="email" class="mt-1 block w-full rounded-md" placeholder="Email">
+                </div>
+                <div class="md:col-span-2">
+                    <label for="address" class="block text-sm font-medium text-gray-700">Address</label>
+                    <textarea id="address" name="address" rows="3" class="mt-1 block w-full rounded-md" placeholder="Full Address"></textarea>
+                </div>
+                <div class="md:col-span-2">
+                    <label for="hobbies" class="block text-sm font-medium text-gray-700">Hobbies & Interests</label>
+                    <textarea id="hobbies" name="hobbies" rows="2" class="mt-1 block w-full rounded-md" placeholder="e.g., Reading, Travelling, Social work"></textarea>
+                </div>
+                <div class="md:col-span-2">
+                    <label for="languages" class="block text-sm font-medium text-gray-700">Languages Known</label>
+                    <input type="text" id="languages" name="languages" class="mt-1 block w-full rounded-md" placeholder="e.g., Malayalam, English, Hindi">
+                </div>
+            </div>
+            
+            <!-- Educational Background Section -->
+            <div class="bio-data-heading mt-8">Educational Qualification</div>
+            <div id="education-container" class="space-y-4">
+                <div class="education-item grid grid-cols-1 md:grid-cols-2 gap-4 border p-4 rounded-lg bg-gray-50">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Course/Degree</label>
+                        <input type="text" class="course mt-1 block w-full rounded-md" placeholder="e.g., SSLC, Plus Two, B.Sc.">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Institution/Board</label>
+                        <input type="text" class="institution mt-1 block w-full rounded-md" placeholder="e.g., State Board, Calicut University">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Year</label>
+                        <input type="text" class="year mt-1 block w-full rounded-md" placeholder="e.g., 2014">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Marks/Grade</label>
+                        <input type="text" class="grade mt-1 block w-full rounded-md" placeholder="e.g., 90% or A+">
+                    </div>
+                    <div class="md:col-span-2 flex justify-end">
+                        <button type="button" class="remove-education text-red-600 hover:text-red-800 text-sm">Remove</button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" id="addEducation" class="w-full flex justify-center items-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                + Add More Qualification
+            </button>
+            
+            <!-- Work Experience Section -->
+            <div class="bio-data-heading mt-8">Work Experience</div>
+            <div id="experience-container" class="space-y-4">
+                <div class="experience-item grid grid-cols-1 md:grid-cols-3 gap-4 border p-4 rounded-lg bg-gray-50">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Company Name</label>
+                        <input type="text" class="company mt-1 block w-full rounded-md" placeholder="e.g., AM motors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Position</label>
+                        <input type="text" class="position mt-1 block w-full rounded-md" placeholder="e.g., Telecaller">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Work Period</label>
+                        <input type="text" class="work-period mt-1 block w-full rounded-md" placeholder="e.g., 1 Year">
+                    </div>
+                    <div class="md:col-span-3 flex justify-end">
+                        <button type="button" class="remove-experience text-red-600 hover:text-red-800 text-sm">Remove</button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" id="addExperience" class="w-full flex justify-center items-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                + Add More Experience
+            </button>
+
+            <button type="button" id="generatePdf" class="mt-8 w-full flex justify-center items-center py-3 px-6 border border-transparent text-base font-medium rounded-lg text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 shadow-lg">
+                Download BioData PDF
+            </button>
+        </form>
+    </div>
+
+    <!-- The hidden biodata preview section -->
+    <div id="biodata-preview" class="hidden">
+        <div class="a4-page relative">
+            <!-- Updated photo size -->
+            <div id="photo-preview" class="absolute top-[20mm] right-[20mm] w-[40mm] h-[50mm] border border-gray-300 flex items-center justify-center text-gray-400 text-center text-sm overflow-hidden">
+                <img id="photo-img" src="" alt="User's Photo" class="absolute inset-0 object-cover w-full h-full hidden">
+                <span id="photo-placeholder" class="z-10">Photo</span>
+            </div>
+            <div class="w-full text-center mt-4">
+                <h1 class="text-3xl font-bold mb-8">BioData</h1>
+            </div>
+            
+            <div class="w-full text-left">
+                <!-- Personal Details -->
+                <div class="mb-8">
+                    <h2 class="text-lg font-semibold border-b-2 border-gray-600 pb-2 mb-4">Personal Information</h2>
+                    <ul class="list-none space-y-1 text-sm">
+                        <li class="flex"><div class="w-1/3 font-medium">Name</div><div class="w-2/3">: <span id="preview-name"></span></div></li>
+                        <li class="flex"><div class="w-1/3 font-medium">Date of Birth</div><div class="w-2/3">: <span id="preview-dob"></span></div></li>
+                        <li class="flex"><div class="w-1/3 font-medium">Gender</div><div class="w-2/3">: <span id="preview-gender"></span></div></li>
+                        <li class="flex"><div class="w-1/3 font-medium">Nationality</div><div class="w-2/3">: <span id="preview-nationality"></span></div></li>
+                        <li class="flex"><div class="w-1/3 font-medium">Religion</div><div class="w-2/3">: <span id="preview-religion"></span></div></li>
+                        <li class="flex"><div class="w-1/3 font-medium">Father's Name</div><div class="w-2/3">: <span id="preview-fatherName"></span></div></li>
+                        <li class="flex"><div class="w-1/3 font-medium">Mother's Name</div><div class="w-2/3">: <span id="preview-motherName"></span></div></li>
+                        <li class="flex"><div class="w-1/3 font-medium">Mobile Number</div><div class="w-2/3">: <span id="preview-mobile"></span></div></li>
+                        <li class="flex"><div class="w-1/3 font-medium">Email</div><div class="w-2/3">: <span id="preview-email"></span></div></li>
+                        <li class="flex"><div class="w-1/3 font-medium">Address</div><div class="w-2/3">: <span id="preview-address"></span></div></li>
+                        <li class="flex"><div class="w-1/3 font-medium">Hobbies</div><div class="w-2/3">: <span id="preview-hobbies"></span></div></li>
+                        <li class="flex"><div class="w-1/3 font-medium">Languages Known</div><div class="w-2/3">: <span id="preview-languages"></span></div></li>
+                    </ul>
+                </div>
+
+                <!-- Educational Background -->
+                <div class="mb-8">
+                    <h2 class="text-lg font-semibold border-b-2 border-gray-600 pb-2 mb-4">Educational Qualification</h2>
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="font-medium bg-gray-200">
+                                <td class="p-2 border border-gray-400">Course/Degree</td>
+                                <td class="p-2 border border-gray-400">Institution/Board</td>
+                                <td class="p-2 border border-gray-400">Year</td>
+                                <td class="p-2 border border-gray-400">Marks/Grade</td>
+                            </tr>
+                        </thead>
+                        <tbody id="preview-education"></tbody>
+                    </table>
+                </div>
+
+                <!-- Work Experience -->
+                <div class="mb-8">
+                    <h2 class="text-lg font-semibold border-b-2 border-gray-600 pb-2 mb-4">Work Experience</h2>
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="font-medium bg-gray-200">
+                                <td class="p-2 border border-gray-400">Company</td>
+                                <td class="p-2 border border-gray-400">Position</td>
+                                <td class="p-2 border border-gray-400">Period</td>
+                            </tr>
+                        </thead>
+                        <tbody id="preview-experience"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-[20mm] left-[20mm] right-[20mm] flex justify-between items-end text-sm">
+                <div>
+                    <p class="mb-4">Place: <span id="preview-place"></span></p>
+                    <p>Date: <span id="preview-date"></span></p>
+                </div>
+                <div>
+                    <p class="mb-2">Signature</p>
+                    <div class="w-40 border-b-2 border-dotted border-gray-600"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const form = document.getElementById('bioDataForm');
+        const previewContainer = document.getElementById('biodata-preview');
+        const generatePdfBtn = document.getElementById('generatePdf');
+        const educationContainer = document.getElementById('education-container');
+        const addEducationBtn = document.getElementById('addEducation');
+        const experienceContainer = document.getElementById('experience-container');
+        const addExperienceBtn = document.getElementById('addExperience');
+        
+        // Add new education field
+        addEducationBtn.addEventListener('click', () => {
+            const newItem = educationContainer.firstElementChild.cloneNode(true);
+            newItem.querySelectorAll('input').forEach(input => input.value = '');
+            educationContainer.appendChild(newItem);
+            attachRemoveListeners();
+        });
+
+        // Add new experience field
+        addExperienceBtn.addEventListener('click', () => {
+            const newItem = experienceContainer.firstElementChild.cloneNode(true);
+            newItem.querySelectorAll('input').forEach(input => input.value = '');
+            experienceContainer.appendChild(newItem);
+            attachRemoveListeners();
+        });
+
+        // Attach remove listeners
+        function attachRemoveListeners() {
+            document.querySelectorAll('.remove-education').forEach(btn => {
+                btn.onclick = () => {
+                    if (educationContainer.children.length > 1) {
+                        btn.closest('.education-item').remove();
+                    }
+                };
+            });
+            document.querySelectorAll('.remove-experience').forEach(btn => {
+                btn.onclick = () => {
+                    if (experienceContainer.children.length > 1) {
+                        btn.closest('.experience-item').remove();
+                    }
+                };
+            });
+        }
+        attachRemoveListeners();
+
+        // Handle photo upload and preview
+        const photoInput = document.getElementById('photo');
+        const photoImg = document.getElementById('photo-img');
+        const photoPlaceholder = document.getElementById('photo-placeholder');
+        let imageData = '';
+
+        photoInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imageData = e.target.result;
+                    photoImg.src = imageData;
+                    photoImg.classList.remove('hidden');
+                    photoPlaceholder.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                imageData = '';
+                photoImg.src = '';
+                photoImg.classList.add('hidden');
+                photoPlaceholder.classList.remove('hidden');
+            }
+        });
+
+        // Generate and download PDF
+        generatePdfBtn.addEventListener('click', () => {
+            // Update the preview data
+            document.getElementById('preview-name').textContent = document.getElementById('name').value;
+            document.getElementById('preview-dob').textContent = document.getElementById('dob').value;
+            document.getElementById('preview-gender').textContent = document.getElementById('gender').value;
+            document.getElementById('preview-nationality').textContent = document.getElementById('nationality').value;
+            document.getElementById('preview-religion').textContent = document.getElementById('religion').value;
+            document.getElementById('preview-fatherName').textContent = document.getElementById('fatherName').value;
+            document.getElementById('preview-motherName').textContent = document.getElementById('motherName').value;
+            document.getElementById('preview-mobile').textContent = document.getElementById('mobile').value;
+            document.getElementById('preview-email').textContent = document.getElementById('email').value;
+            document.getElementById('preview-address').textContent = document.getElementById('address').value;
+            document.getElementById('preview-hobbies').textContent = document.getElementById('hobbies').value;
+            document.getElementById('preview-languages').textContent = document.getElementById('languages').value;
+
+            // Update photo
+            if (imageData) {
+                photoImg.src = imageData;
+                photoImg.classList.remove('hidden');
+                photoPlaceholder.classList.add('hidden');
+            } else {
+                photoImg.classList.add('hidden');
+                photoPlaceholder.classList.remove('hidden');
+            }
+
+            // Update education table
+            const educationBody = document.getElementById('preview-education');
+            educationBody.innerHTML = '';
+            document.querySelectorAll('.education-item').forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="p-2 border border-gray-400">${item.querySelector('.course').value}</td>
+                    <td class="p-2 border border-gray-400">${item.querySelector('.institution').value}</td>
+                    <td class="p-2 border border-gray-400">${item.querySelector('.year').value}</td>
+                    <td class="p-2 border border-gray-400">${item.querySelector('.grade').value}</td>
+                `;
+                educationBody.appendChild(row);
+            });
+
+            // Update experience table
+            const experienceBody = document.getElementById('preview-experience');
+            experienceBody.innerHTML = '';
+            document.querySelectorAll('.experience-item').forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="p-2 border border-gray-400">${item.querySelector('.company').value}</td>
+                    <td class="p-2 border border-gray-400">${item.querySelector('.position').value}</td>
+                    <td class="p-2 border border-gray-400">${item.querySelector('.work-period').value}</td>
+                `;
+                experienceBody.appendChild(row);
+            });
+
+            // Set place and date
+            document.getElementById('preview-place').textContent = "Thrissur";
+            const today = new Date();
+            const dateStr = today.getDate() + '/' + (today.getMonth() + 1) + '/' + today.getFullYear();
+            document.getElementById('preview-date').textContent = dateStr;
+
+            // Generate PDF
+            const biodataContent = document.querySelector('#biodata-preview > .a4-page');
+
+            // Hide form and show preview for rendering
+            document.querySelector('.container.no-print').classList.add('hidden');
+            previewContainer.classList.remove('hidden');
+            
+            html2canvas(biodataContent, {
+                scale: 2, // Use a higher scale for better resolution
+                useCORS: true // This is needed to handle images
+            }).then(canvas => {
+                const { jsPDF } = window.jspdf;
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const imgProps = pdf.getImageProperties(imgData);
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+                pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+                pdf.save('biodata.pdf');
+
+                // Restore form visibility
+                document.querySelector('.container.no-print').classList.remove('hidden');
+                previewContainer.classList.add('hidden');
+            }).catch(err => {
+                console.error("PDF generation failed:", err);
+                // Restore form visibility even on error
+                document.querySelector('.container.no-print').classList.remove('hidden');
+                previewContainer.classList.add('hidden');
+                alert("PDF generation failed. Please try again.");
+            });
+        });
+
+    </script>
+</body>
+</html>
